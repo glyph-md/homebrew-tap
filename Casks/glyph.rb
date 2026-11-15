@@ -1,6 +1,6 @@
 cask "glyph" do
-  version "0.27.1"
-  sha256 "557a97452984133ab6abfd5cbd1624113be2516296a51d21ab04e3590686c187"
+  version "0.28.0"
+  sha256 "701eb069c18df35fd83eae51fd6fbece223b0b7ecf58f515c1b1b7abdade5f44"
 
   url "https://github.com/hamidfzm/glyph/releases/download/v#{version}/Glyph_#{version}_universal.dmg"
   name "Glyph"
