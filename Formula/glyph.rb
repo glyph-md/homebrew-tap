@@ -2,17 +2,17 @@ class Glyph < Formula
   desc "Cross-platform markdown viewer"
   homepage "https://glyph-md.github.io"
   license "MIT"
-  version "0.28.0"
+  version "0.29.0"
 
   # url/sha256 must be defined at the top level so the formula parses on every
   # platform (otherwise macOS taps fail with "formula requires at least a URL").
   # `depends_on :linux` is what keeps this Linux-only at install time.
   if Hardware::CPU.arm?
-    url "https://github.com/hamidfzm/glyph/releases/download/v0.28.0/Glyph_0.28.0_arm64.deb"
-    sha256 "13c61239cfa884f59ca99a039915e729240ed2f842dd0740b0954d1bd1bae815"
+    url "https://github.com/hamidfzm/glyph/releases/download/v0.29.0/Glyph_0.29.0_arm64.deb"
+    sha256 "6a2ba77bd9fc7c5a4c781ed92f724c45a8f9657891c773f98c96a05c8f4bea1f"
   else
-    url "https://github.com/hamidfzm/glyph/releases/download/v0.28.0/Glyph_0.28.0_amd64.deb"
-    sha256 "c874fe3ca2416eb78578354365b34ec6b54d517848f2183091baa769d392baa3"
+    url "https://github.com/hamidfzm/glyph/releases/download/v0.29.0/Glyph_0.29.0_amd64.deb"
+    sha256 "758ec8b10aaa1d8ac5ce30b5532b3748b553076324b496905caaf570d9734758"
   end
 
   depends_on :linux
