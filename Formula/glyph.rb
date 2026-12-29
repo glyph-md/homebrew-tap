@@ -2,17 +2,17 @@ class Glyph < Formula
   desc "Cross-platform markdown viewer"
   homepage "https://glyph-md.github.io"
   license "MIT"
-  version "0.29.0"
+  version "0.30.0"
 
   # url/sha256 must be defined at the top level so the formula parses on every
   # platform (otherwise macOS taps fail with "formula requires at least a URL").
   # `depends_on :linux` is what keeps this Linux-only at install time.
   if Hardware::CPU.arm?
-    url "https://github.com/hamidfzm/glyph/releases/download/v0.29.0/Glyph_0.29.0_arm64.deb"
-    sha256 "6a2ba77bd9fc7c5a4c781ed92f724c45a8f9657891c773f98c96a05c8f4bea1f"
+    url "https://github.com/hamidfzm/glyph/releases/download/v0.30.0/Glyph_0.30.0_arm64.deb"
+    sha256 "e8a597d55d2c6410fe778c2d73f034b4e5b708d7cf65f5caffa07cd15e57e9cb"
   else
-    url "https://github.com/hamidfzm/glyph/releases/download/v0.29.0/Glyph_0.29.0_amd64.deb"
-    sha256 "758ec8b10aaa1d8ac5ce30b5532b3748b553076324b496905caaf570d9734758"
+    url "https://github.com/hamidfzm/glyph/releases/download/v0.30.0/Glyph_0.30.0_amd64.deb"
+    sha256 "2154fdbe21e8cabbda70765457d7a4c8ec580015738740153e4c273b09166221"
   end
 
   depends_on :linux
@@ -22,6 +22,8 @@ class Glyph < Formula
     system "ar", "x", cached_download
     system "tar", "xf", "data.tar.gz"
     bin.install Dir["usr/bin/*"]
+    # The media guard, which the app looks for in ../lib/Glyph from its binary.
+    (lib/"Glyph").install "usr/lib/Glyph/webkit-extensions"
     share.install Dir["usr/share/*"]
   end
 
@@ -35,6 +37,6 @@ class Glyph < Formula
   end
 
   test do
-    assert_match "glyph", shell_output("#{bin}/glyph --version", 1)
+    assert_match "glyph", shell_output("#{bin}/glyph --version")
   end
 end
